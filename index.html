@@ -440,6 +440,19 @@
       nav.links { display: none; }
       .nav-brand + .nav-tag { margin-left: auto; }
     }
+
+    #java-ai { grid-column: 1 / -1; scroll-margin-top: 90px; }
+    #java-ai .media { aspect-ratio: 16/9; min-width: 0; }
+    #java-ai .slide { min-height: 0; grid-template: minmax(0,1fr) / minmax(0,1fr); }
+    #java-ai .body { align-self: center; }
+    #java-ai .car-dots { top: 14px; bottom: auto; }
+    .java-links { display:flex; flex-wrap:wrap; gap: 8px 20px; margin-top:18px; }
+    .java-links a { color:var(--accent); font-weight:600; font-size:14px; text-decoration:underline; text-underline-offset:4px; }
+    @media (min-width: 860px) {
+      #java-ai { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(310px,1fr); }
+      #java-ai .body { padding: 24px 28px; }
+      #java-ai .media { align-self:center; }
+    }
   </style>
 </head>
 
@@ -498,6 +511,33 @@
         <div class="rule"></div>
       </div>
       <div class="showcase">
+        <article class="show reveal" id="java-ai">
+          <div class="media car" aria-label="Java AI 演示视频与截图">
+            <div class="slides">
+              <div class="slide"><video controls preload="none" data-src="assets/java-ai/java-ai-full.mp4" data-poster="assets/java-ai/full-cover.jpg" aria-label="Java AI 完整演示，配中文说明" playsinline></video></div>
+              <div class="slide"><img data-src="assets/java-ai/follow-up.jpg" alt="Gemma 4 多轮对话" /></div>
+              <div class="slide"><img data-src="assets/java-ai/trace.jpg" alt="GitHub 搜索工具的调用记录" /></div>
+              <div class="slide"><img data-src="assets/java-ai/layers.jpg" alt="五类长期记忆" /></div>
+              <div class="slide"><img data-src="assets/java-ai/conflict.jpg" alt="AI 复核新旧偏好" /></div>
+              <div class="slide"><img data-src="assets/java-ai/source.jpg" alt="查看原始消息与上下文" /></div>
+              <div class="slide"><img data-src="assets/java-ai/wiki.jpg" alt="记忆 Wiki 的关联条目" /></div>
+            </div>
+            <button type="button" class="car-arrow prev" aria-label="上一项">‹</button>
+            <button type="button" class="car-arrow next" aria-label="下一项">›</button>
+            <div class="car-dots"></div>
+          </div>
+          <div class="body">
+            <h3>Java AI 智能对话与长期记忆平台</h3>
+            <p>“这次用英文写”要改掉默认的中文偏好吗？系统会比对新旧说法，保留原话和历史版本。证据不足时，用户可以打开来源消息再决定。</p>
+            <p>演示还展示了本地 Gemma 4 多轮对话，以及搜索助手如何调用 GitHub 接口，返回六个可核对的项目链接。</p>
+            <div class="tag-row"><span class="tag">Spring Boot</span><span class="tag">React</span><span class="tag">长期记忆</span></div>
+            <div class="java-links">
+              <a href="assets/java-ai/java-ai-full.mp4" target="_blank" rel="noopener">观看完整演示（2:10）</a>
+              <a href="https://github.com/xzx9353/java-ai" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+            </div>
+          </div>
+        </article>
+
         <div class="show reveal">
           <div class="media">
             <span class="stage live">平台演示</span>
@@ -880,9 +920,30 @@
           </div>
         </div>
 
+        <div class="proj-card open">
+          <button class="proj-head" onclick="toggle(this)" aria-expanded="true">
+            <span class="no">02</span>
+            <span class="t">
+              <h3>Java AI 智能对话与长期记忆平台</h3>
+              <p>将多轮对话、智能体调度、工具审批和长期记忆整合到同一个工作空间。</p>
+            </span>
+            <span class="chev">▾</span>
+          </button>
+          <div class="proj-body">
+            <ul>
+              <li>使用 Spring Boot 和 React 接入 Ollama 本地模型与云端模型，通过 SSE 流式返回回答。</li>
+              <li>按任务选择智能体，按需加载工具参数，记录审批、执行结果和耗时，便于排查重复调用。</li>
+              <li>将身份、偏好、上下文、经验和活动分层保存，关联来源消息，支持语义检索和版本恢复。</li>
+              <li>由 AI 复核新旧信息，明确更新保留历史版本，证据不足时交由用户确认。</li>
+            </ul>
+            <div class="tag-row"><span class="tag">Java</span><span class="tag">MySQL</span><span class="tag">MCP</span><span class="tag">Ollama</span></div>
+            <div class="java-links"><a href="#java-ai">查看视频与截图 ↑</a><a href="https://github.com/xzx9353/java-ai" target="_blank" rel="noopener">GitHub 源码 ↗</a></div>
+          </div>
+        </div>
+
         <div class="proj-card">
           <button class="proj-head" onclick="toggle(this)" aria-expanded="false">
-            <span class="no">02</span>
+            <span class="no">03</span>
             <span class="t">
               <h3>实时数字人交互系统</h3>
               <p>开发实时数字人交互应用，实现语音识别、智能对话、语音合成完整链路</p>
@@ -904,7 +965,7 @@
 
         <div class="proj-card">
           <button class="proj-head" onclick="toggle(this)" aria-expanded="false">
-            <span class="no">03</span>
+            <span class="no">04</span>
             <span class="t">
               <h3>开源 ASR 语音识别系统二次开发</h3>
               <p>基于开源 ASR 模型进行二次开发，构建企业级语音识别服务，支持多语言及复杂场景语音转写</p>
@@ -924,7 +985,7 @@
 
         <div class="proj-card">
           <button class="proj-head" onclick="toggle(this)" aria-expanded="false">
-            <span class="no">04</span>
+            <span class="no">05</span>
             <span class="t">
               <h3>华为昇腾大模型应用项目</h3>
               <p>参与国产 AI 算力环境下的大模型部署和应用验证</p>
@@ -943,7 +1004,7 @@
 
         <div class="proj-card">
           <button class="proj-head" onclick="toggle(this)" aria-expanded="false">
-            <span class="no">05</span>
+            <span class="no">06</span>
             <span class="t">
               <h3>AI 平台定制化及大模型应用探索</h3>
               <p>基于开源 AI 平台和大模型框架进行二次开发，探索企业级 AI 应用落地</p>
@@ -963,7 +1024,7 @@
 
         <div class="proj-card">
           <button class="proj-head" onclick="toggle(this)" aria-expanded="false">
-            <span class="no">06</span>
+            <span class="no">07</span>
             <span class="t">
               <h3>AI 智能家具设计 · Demo</h3>
               <p>最新项目（demo 阶段）：以大模型驱动的智能家具设计应用，探索 AI 在家居设计的落地</p>
@@ -981,7 +1042,7 @@
 
         <div class="proj-card">
           <button class="proj-head" onclick="toggle(this)" aria-expanded="false">
-            <span class="no">07</span>
+            <span class="no">08</span>
             <span class="t">
               <h3>AI 调用 CAD 的 MCP 绘图</h3>
               <p>最新项目：通过 MCP 工具协议让大模型直接驱动 CAD 完成绘图任务</p>
@@ -999,7 +1060,7 @@
 
         <div class="proj-card">
           <button class="proj-head" onclick="toggle(this)" aria-expanded="false">
-            <span class="no">08</span>
+            <span class="no">09</span>
             <span class="t">
               <h3>AI 视觉：蓝莓花朵实例分割与计数（YOLO + Mask R-CNN）</h3>
               <p>自建蓝莓花朵/花苞数据集，实践 YOLO 系列与 Mask R-CNN 的检测、实例分割与计数任务</p>
@@ -1117,6 +1178,7 @@
         dotsWrap.innerHTML = '';
         for (let i = 0; i < total; i++) {
           const d = document.createElement('button');
+          d.setAttribute('aria-label', '查看第 ' + (i + 1) + ' 项');
           if (i === 0) d.classList.add('active');
           d.addEventListener('click', () => { idx = i; update(); });
           dotsWrap.appendChild(d);
@@ -1124,6 +1186,7 @@
         const dots = dotsWrap.children;
         const go = dir => { idx = (idx + dir + total) % total; update(); };
         const update = () => {
+          track.querySelectorAll('video').forEach(video => video.pause());
           track.style.transform = `translateX(-${idx * 100}%)`;
           [...dots].forEach((d, i) => d.classList.toggle('active', i === idx));
         };
