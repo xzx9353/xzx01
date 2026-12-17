@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java AI 功能图集 · 徐志祥</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#172036;background:#f6f8fc;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main,header{width:min(1180px,92%);margin:auto}
+header,nav,footer,.bar{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;padding:22px 0;font-size:14px}
+a{color:#2356c9;text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:5fr 6fr;align-items:center;gap:5%;padding:36px 0 44px}
+strong,small{color:#335bc3;font-weight:650;letter-spacing:.08em}
+h1{font-size:min(4vw,53px);line-height:1.13;letter-spacing:-.035em;margin:16px 0}
+p{color:#526079;margin:6px 0 0}
+footer{margin-top:24px;flex-wrap:wrap;gap:20px;font-size:15px}
+.primary{padding:10px 20px;color:white;background:#2459d3;border-radius:24px}
+nav{position:sticky;top:0;z-index:1;background:#f6f8fcf7;padding:14px 0;overflow:auto;border-bottom:1px solid #dee4ee;gap:6px}
+nav a{white-space:nowrap;padding:7px 14px;border-radius:22px;color:#43506a;font-size:14px}
+nav a:hover,nav a.active{background:#e1ebff;color:#1142ad;text-decoration:none}
+section{scroll-margin-top:78px;padding:34px 0 6px}
+h2{font-size:26px;display:flex;align-items:center;gap:12px;margin:0 0 20px}
+h2 small{font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+figure{margin:0;background:white;overflow:hidden;border:1px solid #e0e6f1;border-radius:16px}
+img{display:block;width:100%;height:auto}
+.shot{display:block;cursor:zoom-in}
+.hero .shot{border-radius:14px;overflow:hidden;box-shadow:0 15px 42px #143e821a;border:1px solid #e0e6f1}
+.shot:hover{opacity:.91}
+figcaption{padding:18px 22px 22px;border-top:1px solid #eef1f7}
+h3{font-size:19px;margin:0}
+h3 span{float:right;font-weight:400;color:#3864ba}
+figcaption p{font-size:15px}
+.note{font-size:13px;padding:0 0 14px}
+main>footer{justify-content:space-between;padding:30px 0 50px}
+dialog{padding:0;border:none;border-radius:14px;width:min(95vw,1512px);max-height:96dvh}
+dialog::backdrop{background:#061229de}
+dialog img{object-fit:contain;max-height:75dvh;background:#eff3fa}
+.bar{padding:10px;flex-wrap:wrap;font-size:14px;gap:8px}
+b{margin-right:auto}
+button{font:inherit;border:none;padding:8px 12px;background:#eef3fe;color:#1643ac;border-radius:10px;cursor:pointer}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:760px){h1{font-size:min(9.5vw,42px)}.hero,.grid{grid-template-columns:1fr;gap:20px}.hero{padding:16px 0 24px}nav{flex-wrap:wrap}nav a{font-size:13px;padding:4px 7px}section{scroll-margin-top:122px}.bar b{width:100%}figcaption{padding:16px}}
+</style>
+</head>
+<body>
+<header id="top"><a href="index.html#java-ai">← 返回个人作品集</a><a href="https://github.com/xzx9353/java-ai">GitHub 源码 ↗</a></header>
+<main>
+<div class="hero"><div>
+<strong>SPRING BOOT　/　REACT</strong>
+<h1>Java AI<br>智能对话与长期记忆</h1>
+<p>一句话同时问天气、项目背景和个人偏好，助手怎么分别作答？从一次真实对话出发，用 33 张截图看智能体怎样调用工具、读取记忆、协作完成任务。</p>
+<footer><a class="primary" href="assets/java-ai/java-ai-full.mp4">▶ 完整演示 · 2:10</a><a href="#memory">看记忆如何更新 ↓</a></footer>
+</div><a class="shot" href="assets/java-ai/gallery/multi.png"><img width="1512" height="944" src="assets/java-ai/gallery/multi.png" alt="放大查看五项回答的处理进度"></a></div>
+<p class="note">点击截图可放大浏览，用左右方向键翻页。截图取自本地开发环境，账号与部分对话已脱敏。项目、共享、知识库和部分记忆页面使用示例数据，运行统计仅反映本地测试。</p>
+<nav aria-label="功能目录"><a href="#home">工作台与对话</a><a href="#memory">长期记忆</a><a href="#projects">知识与协作</a><a href="#agents">智能体与工具</a><a href="#tasks">任务与评测</a><a href="#api">接入与管理</a></nav>
+<section id="home"><h2><small>01</small>工作台与对话</h2><div class="grid">
+<figure>
+<a class="shot" href="assets/java-ai/gallery/home.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/home.png" alt="放大查看工作台"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>01　工作台</h3><p>从最近会话继续讨论，或查看待审批任务、长期记忆和今日调用量。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/search.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/search.png" alt="放大查看全局搜索"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>02　全局搜索</h3><p>用 Ctrl / ⌘ + K 打开搜索框，直接跳转到常用功能。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/multi.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/multi.png" alt="放大查看一个问题，五项回答"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>03　一个问题，五项回答</h3><p>把日期、天气、姓名、项目背景和饮品推荐拆开处理，逐项显示进度。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/code.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/code.png" alt="放大查看代码审查"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>04　代码审查</h3><p>对话自动交给代码审查员，解释 Java 字符串比较的错误，并给出修改建议。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/chat.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/chat.png" alt="放大查看多轮追问"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>05　多轮追问</h3><p>先算三杯饮品的优惠价，再只改杯数，观察模型能否沿用上一轮的价格和优惠规则。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/trace.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/trace.png" alt="放大查看会话执行追踪"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>06　会话执行追踪</h3><p>从回答回看模型与工具的执行记录，定位一次请求经历了哪些步骤。</p></figcaption>
+</figure>
+</div></section>
+<section id="memory"><h2><small>02</small>长期记忆</h2><div class="grid">
+<figure>
+<a class="shot" href="assets/java-ai/gallery/memory.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/memory.png" alt="放大查看分类记忆库"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>07　分类记忆库</h3><p>按身份、偏好、上下文、经验和活动整理记录，固定常用偏好。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/review.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/review.png" alt="放大查看AI 复核新旧说法"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>08　AI 复核新旧说法</h3><p>“这次用英文”是否改变长期中文偏好？对照原话和复核理由，证据不足时保留原记录。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/recall.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/recall.png" alt="放大查看召回预览"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>09　召回预览</h3><p>输入周报需求，查看固定偏好、相关项目和评审安排如何进入对话上下文。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/wiki.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/wiki.png" alt="放大查看记忆 Wiki"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>10　记忆 Wiki</h3><p>从一条记录沿关联条目继续阅读，也可按标签和类别检索。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/summary.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/summary.png" alt="放大查看会话摘要"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>11　会话摘要</h3><p>按会话查看历史消息数量和摘要状态，展开检查上下文。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/jobs.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/jobs.png" alt="放大查看后台抽取任务"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>12　后台抽取任务</h3><p>检查记忆抽取、复核和向量索引的运行状态与重试次数。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/policy.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/policy.png" alt="放大查看记忆控制"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>13　记忆控制</h3><p>调整记忆主动程度和自动复核范围，查看索引进度及固定记忆的保护规则。</p></figcaption>
+</figure>
+</div></section>
+<section id="projects"><h2><small>03</small>知识与协作</h2><div class="grid">
+<figure>
+<a class="shot" href="assets/java-ai/gallery/projects.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/projects.png" alt="放大查看项目与文档"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>14　项目与文档</h3><p>在项目内整理发布清单，把验收事项和评审安排写入同一份文档。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/knowledge.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/knowledge.png" alt="放大查看技术知识库"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>15　技术知识库</h3><p>导入资料后查看文档分块、后台索引进度和向量化状态。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/share.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/share.png" alt="放大查看共享空间"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>16　共享空间</h3><p>在同一处查看团队共享的项目和单独分享的文档，区分编辑与只读权限。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/teams.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/teams.png" alt="放大查看多智能体评审"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>17　多智能体评审</h3><p>配置不同成员并行分析，再让汇总成员依据前两步的结果给出建议。</p></figcaption>
+</figure>
+</div></section>
+<section id="agents"><h2><small>04</small>智能体与工具</h2><div class="grid">
+<figure>
+<a class="shot" href="assets/java-ai/gallery/agents.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/agents.png" alt="放大查看智能体配置"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>18　智能体配置</h3><p>为每个角色指定提示词、知识库、工具及可委派的子智能体。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/tools.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/tools.png" alt="放大查看工具目录"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>19　工具目录</h3><p>查看工具参数和审批要求，单独测试某项能力。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/sandbox.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/sandbox.png" alt="放大查看代码沙箱"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>20　代码沙箱</h3><p>在隔离环境中试运行 Python 或 JavaScript，检查程序输出。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/mcp.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/mcp.png" alt="放大查看MCP 服务器"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>21　MCP 服务器</h3><p>管理搜索、Blender 和 AutoCAD 等服务，测试连接并查看可用工具。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/skills.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/skills.png" alt="放大查看个人技能库"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>22　个人技能库</h3><p>搜索可复用的工作指令，在对话中使用或绑定到指定智能体。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/market.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/market.png" alt="放大查看技能市场"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>23　技能市场</h3><p>按场景挑选会议纪要、代码评审或上线检查模板，安装前查看详情。</p></figcaption>
+</figure>
+</div></section>
+<section id="tasks"><h2><small>05</small>任务与评测</h2><div class="grid">
+<figure>
+<a class="shot" href="assets/java-ai/gallery/tasks.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/tasks.png" alt="放大查看任务中心"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>24　任务中心</h3><p>按状态筛选生成、抽取、复核和索引任务，返回关联会话。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/plan.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/plan.png" alt="放大查看定时执行"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>25　定时执行</h3><p>为周期性周报指定首次执行时间、时区、重复频率和模型。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/evaluations.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/evaluations.png" alt="放大查看模型评测"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>26　模型评测</h3><p>用同一道优惠计算题比较多个模型，填入预期答案 46 元作为核对依据。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/analytics.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/analytics.png" alt="放大查看运行分析"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>27　运行分析</h3><p>结合调用趋势、任务完成率、平均耗时和工具使用次数排查异常。</p></figcaption>
+</figure>
+</div></section>
+<section id="api"><h2><small>06</small>接入与管理</h2><div class="grid">
+<figure>
+<a class="shot" href="assets/java-ai/gallery/api.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/api.png" alt="放大查看应用 API"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>28　应用 API</h3><p>按应用创建密钥，参考 Python 示例接入流式对话。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/channels.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/channels.png" alt="放大查看消息渠道"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>29　消息渠道</h3><p>配置飞书或微信接入，让渠道复用已授权模型和每日额度。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/usage.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/usage.png" alt="放大查看用量统计"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>30　用量统计</h3><p>按日期、模型和调用来源核对请求次数与 Token 用量。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/packs.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/packs.png" alt="放大查看调用包"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>31　调用包</h3><p>设置调用次数与有效期，管理兑换码和按次扣减规则。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/settings.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/settings.png" alt="放大查看模型与服务设置"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>32　模型与服务设置</h3><p>管理外部模型和本地服务地址，选择默认模型。</p></figcaption>
+</figure>
+<figure>
+<a class="shot" href="assets/java-ai/gallery/users.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/users.png" alt="放大查看账号管理"></a>
+<figcaption><h3><span aria-hidden="true">↗</span>33　账号管理</h3><p>查看独立账号的数据空间、角色与启用状态。</p></figcaption>
+</figure>
+</div></section>
+<footer><a href="index.html#java-ai">← 返回个人作品集</a><a href="#top">回到顶部 ↑</a></footer>
+</main>
+<dialog aria-labelledby="caption"><div class="bar"><b id="caption"></b><a id="original" target="_blank" rel="noopener">原图 ↗</a>
+<button id="prev" aria-label="上一张">←</button><button id="next" aria-label="下一张">→</button><button id="close">关闭</button></div>
+<img alt=""></dialog>
+<script>
+const shots = [...document.querySelectorAll('figure .shot')]
+const dialog = document.querySelector('dialog')
+let current
+function show(index) {
+  current = (index + shots.length) % shots.length
+  const link = shots[current]
+  dialog.querySelector('img').src = link.href
+  document.querySelector('#original').href = link.href
+  document.querySelector('#caption').textContent = link.nextElementSibling.querySelector('h3').lastChild.textContent
+  if (!dialog.open) dialog.showModal()
+}
+document.querySelectorAll('.shot').forEach(link => link.onclick = e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || !dialog.showModal) return
+  e.preventDefault()
+  show(shots.findIndex(shot => shot.href === link.href))
+})
+document.querySelector('#prev').onclick = () => show(current - 1)
+document.querySelector('#next').onclick = () => show(current + 1)
+document.querySelector('#close').onclick = () => dialog.close()
+dialog.onkeydown = e => {
+  if (e.key === 'ArrowRight') show(current + 1)
+  if (e.key === 'ArrowLeft') show(current - 1)
+}
+const links = [...document.querySelectorAll('nav a')]
+function highlight() {
+  const active = links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= 140).pop() || links[0]
+  links.forEach(a => a.classList.toggle('active', a === active))
+}
+addEventListener('scroll', highlight, {passive:true})
+highlight()
+</script>
+</body></html>
