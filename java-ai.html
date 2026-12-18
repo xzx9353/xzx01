@@ -51,10 +51,17 @@ body:has(dialog[open]){overflow:hidden}
 .results strong{font-size:28px;line-height:1.25;font-variant-numeric:tabular-nums}
 .results span,.results p{font-size:14px;margin:4px 0 0}
 @media(max-width:760px){.results{flex-wrap:wrap;gap:12px 24px;padding:16px}.results strong{font-size:23px}nav{width:100%;flex-wrap:nowrap;overflow-x:auto}nav a{padding:6px 10px}section{scroll-margin-top:56px}}
+#bench{margin:-12px 0 24px;padding:12px 20px;border-radius:12px;background:white;scroll-margin-top:100px;font-size:14px}
+#bench summary{cursor:pointer;color:#2356c9;font-weight:600}
+#bench p{margin:12px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;border-bottom:1px solid #dee4ee;padding:8px 4px}
+th{color:#475774}
+td+td,th+th{white-space:nowrap;text-align:right}
 </style>
 </head>
 <body>
-<header id="top"><a href="index.html#java-ai">← 返回个人作品集</a><a href="https://github.com/xzx9353/java-ai">GitHub 源码 ↗</a></header>
+<header id="top"><a href="index.html#java-ai">← 返回个人作品集</a><a href="#bench">对话测速记录 ↓</a></header>
 <main>
 <div class="hero"><div>
 <strong>SPRING BOOT　/　REACT　/　WEBRTC</strong>
@@ -67,7 +74,22 @@ body:has(dialog[open]){overflow:hidden}
 <section id="companion">
 <h2><small>01</small>数字人随身助手</h2>
 <p class="intro">小智在 18 个页面间跟随用户，按需查询当前账号的数据。真人模式通过 WebRTC 传输音视频，用 Wav2Lip 驱动口型，浏览器实时抠绿。也可以切换为 Live2D。</p>
-<div class="results"><div><strong>0.79 秒</strong><span>首个回答文字</span></div><div><strong>2.17 秒</strong><span>首次检测到语音</span></div><p>本地 Gemma 4 E4B，5 个连续问题各测 3 次。两项耗时均为中位数。<br><a href="https://github.com/xzx9353/java-ai/blob/main/docs/COMPANION_BENCHMARK.md" target="_blank" rel="noopener">查看测试方法和结果 ↗</a></p></div>
+<div class="results"><div><strong>0.79 秒</strong><span>首个回答文字</span></div><div><strong>2.17 秒</strong><span>首次检测到语音</span></div><p>本地 Gemma 4 E4B，5 个连续问题各测 3 次。两项耗时均为中位数。</p></div>
+<details id="bench">
+<summary>查看 5 组对话的测试方法与结果</summary>
+<p>在 Windows 上使用 Edge、Ollama 和 LiveTalking，打开随身助手。每次从新会话开始，按下表顺序连续提问，重复三轮。计时从点击发送开始，分别记录回答区首次出现文字和 WebRTC 音轨首次检测到声音的时间。</p>
+<table>
+<thead><tr><th scope="col">连续提问</th><th scope="col">首字</th><th scope="col">出声</th></tr></thead>
+<tbody>
+<tr><td>你叫什么？</td><td>0.75 秒</td><td>2.12 秒</td></tr>
+<tr><td>平台有多少个 Skills？</td><td>0.68 秒</td><td>2.01 秒</td></tr>
+<tr><td>哪些适合开发？</td><td>0.80 秒</td><td>1.98 秒</td></tr>
+<tr><td>今天平台运行状况怎么样？</td><td>0.88 秒</td><td>2.33 秒</td></tr>
+<tr><td>哪些任务失败了？</td><td>0.98 秒</td><td>2.26 秒</td></tr>
+</tbody>
+</table>
+<p>每行取同一问题三次结果的中位数，上方两项取全部 15 次结果的中位数。这组测试未触发语音等待提示。模型冷启动、并发请求和音频缓冲都会影响耗时，结果仅反映本机测试环境。</p>
+</details>
 <div class="grid">
 <figure>
 <a class="shot" href="assets/java-ai/gallery/assistant.png"><img loading="lazy" width="1512" height="944" src="assets/java-ai/gallery/assistant.png" alt="放大查看小智的回答，今天平台运行怎么样？"></a>
@@ -236,6 +258,11 @@ body:has(dialog[open]){overflow:hidden}
 <button id="prev" aria-label="上一张">←</button><button id="next" aria-label="下一张">→</button><button id="close">关闭</button></div>
 <img alt=""></dialog>
 <script>
+function openBenchmark() {
+  if (location.hash === '#bench') document.getElementById('bench').open = true
+}
+openBenchmark()
+addEventListener('hashchange', openBenchmark)
 const shots = [...document.querySelectorAll('figure .shot')]
 const dialog = document.querySelector('dialog')
 let current
