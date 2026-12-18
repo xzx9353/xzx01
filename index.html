@@ -514,6 +514,7 @@
         <article class="show reveal" id="java-ai">
           <div class="media car" aria-label="Java AI 演示视频与截图">
             <div class="slides">
+              <div class="slide"><img data-src="assets/java-ai/gallery/assistant.png" alt="数字人小智在运行分析页回答今日任务完成情况" /></div>
               <div class="slide"><video controls preload="none" data-src="assets/java-ai/java-ai-full.mp4" data-poster="assets/java-ai/full-cover.jpg" aria-label="Java AI 完整演示，配中文说明" playsinline></video></div>
               <div class="slide"><video controls preload="none" data-src="assets/java-ai/blender-mcp.mp4" data-poster="assets/java-ai/blender-poster.jpg" aria-label="Blender MCP 建模演示" playsinline></video></div>
               <div class="slide"><img data-src="assets/java-ai/weather-agent.jpg" alt="厦门天气查询，展示子智能体委派、工具参数与预报结果" /></div>
@@ -531,10 +532,10 @@
           <div class="body">
             <h3>Java AI 智能对话与长期记忆平台</h3>
             <p>“这次用英文写”要改掉默认的中文偏好吗？系统会比对新旧说法，保留原话和历史版本。证据不足时，用户可以打开来源消息再决定。</p>
-            <p>从本地 Gemma 4 多轮对话到智能体协作，图集展示了知识库检索、MCP 工具调用、定时任务和模型评测等功能。</p>
-            <div class="tag-row"><span class="tag">Spring Boot</span><span class="tag">React</span><span class="tag">长期记忆</span></div>
+            <p>问小智“今天平台运行怎么样”，它会查询当天任务并展示统计卡片。切到技能库，接着问“这个技能怎么用”，它能结合选中的技能回答。</p>
+            <div class="tag-row"><span class="tag">Spring Boot</span><span class="tag">React</span><span class="tag">长期记忆</span><span class="tag">WebRTC</span></div>
             <div class="java-links">
-              <a href="java-ai.html">浏览 6 组功能截图（33 张）</a>
+              <a href="java-ai.html#companion">数字人实测</a><a href="java-ai.html">浏览 7 组功能截图（37 张）</a>
               <a href="assets/java-ai/java-ai-full.mp4" target="_blank" rel="noopener">观看完整演示（2:10）</a>
               <a href="assets/java-ai/blender-mcp.mp4" target="_blank" rel="noopener">Blender 建模（0:38）</a>
               <a href="assets/java-ai/weather-agent.jpg" target="_blank" rel="noopener">天气助手调用记录</a>
@@ -930,19 +931,21 @@
             <span class="no">02</span>
             <span class="t">
               <h3>Java AI 智能对话与长期记忆平台</h3>
-              <p>将多轮对话、智能体调度、工具审批和长期记忆整合到同一个工作空间。</p>
+              <p>将智能体调度、长期记忆和跨页面数字人助手整合到同一个工作空间。</p>
             </span>
             <span class="chev">▾</span>
           </button>
           <div class="proj-body">
             <ul>
               <li>使用 Spring Boot 和 React 接入 Ollama 本地模型与云端模型，通过 SSE 流式返回回答。</li>
+              <li>用 WebRTC 接入 LiveTalking，结合 Wav2Lip 口型同步与实时抠绿，让数字人在 18 个页面间保持对话。</li>
+              <li>按需加载平台数据，复用语音合成进程。本机 Gemma 4 E4B 的 15 次实测中，首字和首次出声的中位耗时分别为 0.79 秒和 2.17 秒。</li>
               <li>按任务选择智能体，按需加载工具参数，记录审批、执行结果和耗时，便于排查重复调用。</li>
               <li>将身份、偏好、上下文、经验和活动分层保存，关联来源消息，支持语义检索和版本恢复。</li>
               <li>由 AI 复核新旧信息，明确更新保留历史版本，证据不足时交由用户确认。</li>
             </ul>
             <div class="tag-row"><span class="tag">Java</span><span class="tag">MySQL</span><span class="tag">MCP</span><span class="tag">Ollama</span></div>
-            <div class="java-links"><a href="java-ai.html">浏览 6 组功能截图（33 张）</a><a href="#java-ai">查看视频与截图 ↑</a><a href="https://github.com/xzx9353/java-ai" target="_blank" rel="noopener">GitHub 源码 ↗</a></div>
+            <div class="java-links"><a href="java-ai.html#companion">数字人实测</a><a href="java-ai.html">浏览 7 组功能截图（37 张）</a><a href="#java-ai">查看视频与截图 ↑</a><a href="https://github.com/xzx9353/java-ai" target="_blank" rel="noopener">GitHub 源码 ↗</a></div>
           </div>
         </div>
 
